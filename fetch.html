@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div>
+        <input type="number" id="userinput">
+        <button onclick="callerfunction()">fetch user</button>
+    </div>
+    <div id ="userdata"></div>
+    <script>
+        const fetchdata=async (userinput)=>{
+            const res= await fetch(`https://jsonplaceholder.typicode.com/users/${userinput}`)
+            if(!res.ok){
+                alert("failed to fetch")
+            }
+            const data= await res.json()
+            if(!data){
+                alert("data is not exist")
+
+            }
+            console.log(`welcome ${data.name}`)
+        }
+        const callerfunction=()=>{
+            const userinput=document.getElementById("userinput").value;
+            if(!userinput){
+                alert("enter valid user ")
+            }
+            fetchdata(userinput)
+        }
+    </script>
+</body>
+</html> 

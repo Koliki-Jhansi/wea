@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Grid</title>
+
+    <style>
+        h1 {
+    color: chartreuse;
+    text-align: center;
+}
+
+.gridcontainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;              /* centers grid */
+}
+
+.griditem {
+    background-color: aqua;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.griditem img {
+    width: 100%;                 /* responsive */
+    max-width: 150px;            /* image size */
+    height: auto;
+    display: block;
+    margin: 10px auto;           /* centers image */
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>

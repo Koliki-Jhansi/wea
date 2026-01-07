@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Object Example</title>
+</head>
+<body>
+
+    <h1 id="username"></h1>
+    <p id="age"></p>
+    <p id="city"></p> 
+
+    <script>
+        const user = {
+            name: "adam",
+            age: 25,
+            details: {
+                dno: "1/20",
+                city: "guntur"
+            }
+        };
+
+        localStorage.setItem("userdata", JSON.stringify(user));
+
+        const userdata = JSON.parse(localStorage.getItem("userdata"));
+        console.log(userdata.name)
+        console.log(userdata.details.city)
+
+        document.getElementById("username").textContent = userdata.name;
+        document.getElementById("age").textContent = "Age: " + userdata.age;
+     document.getElementById("city").textContent = "City: " + userdata.details.city;
+    </script>  
+
+</body>
+</html>
